@@ -1,0 +1,46 @@
+CREATE DATABASE biblioteca;
+USE biblioteca;
+
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100),
+    cedula VARCHAR(20) UNIQUE,
+    fecha_nac DATE,
+    sexo CHAR(1),
+    tipo ENUM('estudiante','profesor'),
+    activo TINYINT(1)
+);
+
+CREATE TABLE bibliotecario (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario VARCHAR(50),
+    clave VARCHAR(100)
+);
+
+INSERT INTO bibliotecario(usuario, clave)
+VALUES ('admin', 'admin123');
+
+CREATE TABLE categorias (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50)
+);
+
+CREATE TABLE libros (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100),
+    isbn VARCHAR(50),
+    ejemplar VARCHAR(50),
+    categoria_id INT,
+    UNIQUE(isbn, ejemplar),
+    FOREIGN KEY (categoria_id) REFERENCES categorias(id)
+);
+
+CREATE TABLE prestamos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    libro_id INT,
+    usuario_id INT,
+    fecha DATE,
+    devuelto TINYINT(1) DEFAULT 0,
+    FOREIGN KEY (libro_id) REFERENCES libros(id),
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+);
